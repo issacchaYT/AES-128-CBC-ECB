@@ -27,4 +27,4 @@ AES_Decrypt(ciphertext: bytes, key: bytes, iv: bytes, cbc: bool) -> plaintext: s
 
 *Other Notes*
 - This was a personal project of interest, seeing how far my skills can go to program a widely used algorithm from scratch.
-- Not fully tested yet. Do not use for high-security means.
+- Not for professional use. Do not use for high-security means.
