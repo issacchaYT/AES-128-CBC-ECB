@@ -6,11 +6,13 @@ AES Encryption-Decryption Library - For Cipher Block Chaining (CBC) and Electron
 
 
 **AES_Encrypt()**
+
 AES_Encrypt(string: str, key: bytes, cbc: bool) -> ciphertext: bytes, iv: bytes
 - Encrypts and returns string argument.
 - If CBC mode active (cbc = True), returns iv used as well. iv returns None otherwise.
 
 **AES_Decrypt()**
+
 AES_Decrypt(ciphertext: bytes, key: bytes, iv: bytes, cbc: bool) -> plaintext: str
 - Decrypts and returns plaintext in string format.
 
