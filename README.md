@@ -8,7 +8,7 @@ AES Encryption-Decryption Library - For Cipher Block Chaining (CBC) and Electron
 **AES_Encrypt()**
 
 AES_Encrypt(string: str, key: bytes, cbc: bool) -> ciphertext: bytes, iv: bytes
-- Encrypts and returns string argument.
+- Encrypts string argument and returns ciphertext and used initialisation vector as a tuple (ciphertext as index 0, tuple as index 1)
 - If CBC mode active (cbc = True), returns iv used as well. iv returns None otherwise.
 
 **AES_Decrypt()**
