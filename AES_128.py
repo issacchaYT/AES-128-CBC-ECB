@@ -1,5 +1,4 @@
 #       Advanced Encryption Standard - 128 bits
-
 import os
 
 # Note to self: DONE
@@ -141,7 +140,6 @@ def invSubBytes(block: list[int]) -> list[int]:
 
 def invShiftRows(block: list[int]):
     newBlock = [0 for i in range(16)]
-    rows = []
     
     for i in range(4):
         for m in range(4):
@@ -305,7 +303,7 @@ def AES_Decrypt(ciphertext: bytes, key: bytes, iv: bytes = None, cbc = False) ->
         
         block = invSubBytes(block)
     
-        for i in range(9, 1, -1):
+        for i in range(9, 0, -1):
             block = addRoundKey(block, roundKeys[i])
             
             block = invMixColumns(block)
@@ -313,14 +311,6 @@ def AES_Decrypt(ciphertext: bytes, key: bytes, iv: bytes = None, cbc = False) ->
             block = invShiftRows(block)
             
             block = invSubBytes(block)
- 
-        block = addRoundKey(block, roundKeys[1])
-        
-        block = invMixColumns(block)
-        
-        block = invShiftRows(block)
-        
-        block = invSubBytes(block)
         
         block = addRoundKey(block, roundKeys[0])
         
