@@ -276,56 +276,60 @@ def AES_Encrypt(string: str, key: bytes, cbc = False):
 
 
 def AES_Decrypt(ciphertext: bytes, key: bytes, iv: bytes = None, cbc = False) -> str:
-    blocks = []
-    plainblocks = []
-    
-    roundKey = configKey(key)
-    roundKeys = ScheduleKey(roundKey)
-
-    
-    for i in range(len(ciphertext) // 16):
-        if len(ciphertext) >= 16:
-            block = list(ciphertext[:16])
-            blocks.append(block)
-            
-            ciphertext = ciphertext[16:]
-        else:
-            return None
-            # Ciphertext should be 16 bytes. If any piece is not 16 byte, there's an error.
-            
-    
-    for block in blocks:
-        blockcopy = list(block)
+    try:
+        blocks = []
+        plainblocks = []
         
-        block = addRoundKey(block, roundKeys[10])
-        
-        block = invShiftRows(block)
-        
-        block = invSubBytes(block)
+        roundKey = configKey(key)
+        roundKeys = ScheduleKey(roundKey)
     
-        for i in range(9, 0, -1):
-            block = addRoundKey(block, roundKeys[i])
+        
+        for i in range(len(ciphertext) // 16):
+            if len(ciphertext) >= 16:
+                block = list(ciphertext[:16])
+                blocks.append(block)
+                
+                ciphertext = ciphertext[16:]
+            else:
+                return None
+                # Ciphertext should be 16 bytes. If any piece is not 16 byte, there's an error.
+                
+        
+        for block in blocks:
+            blockcopy = list(block)
             
-            block = invMixColumns(block)
+            block = addRoundKey(block, roundKeys[10])
             
             block = invShiftRows(block)
             
             block = invSubBytes(block)
         
-        block = addRoundKey(block, roundKeys[0])
+            for i in range(9, 0, -1):
+                block = addRoundKey(block, roundKeys[i])
+                
+                block = invMixColumns(block)
+                
+                block = invShiftRows(block)
+                
+                block = invSubBytes(block)
+            
+            block = addRoundKey(block, roundKeys[0])
+            
+            
+            if iv:
+                block = addRoundKey(block, iv)
+                iv = list(blockcopy)
+            plainblocks.append(block)
         
         
-        if iv:
-            block = addRoundKey(block, iv)
-            iv = list(blockcopy)
-        plainblocks.append(block)
+        plaintext = [byte for block in plainblocks for byte in block]
+        
+        plaintext = removePad(plaintext)
+        
+        return dcode(bytes(plaintext))
+    except Exception as e:
+        return f'\033[31mDecryption Error: {e}\033[0m'
     
-    
-    plaintext = [byte for block in plainblocks for byte in block]
-    
-    plaintext = removePad(plaintext)
-    
-    return dcode(bytes(plaintext))
 
 
 # YEEEEHAW (thats my sign btw hehe)
